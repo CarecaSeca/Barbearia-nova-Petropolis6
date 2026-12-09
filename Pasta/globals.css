@@ -1,0 +1,111 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+@theme {
+  --color-ink: #0a0908;
+  --color-coal: #110f0d;
+  --color-graphite: #1b1815;
+  --color-smoke: #2b2622;
+  --color-cream: #efe6d5;
+  --color-bone: #b9ae9b;
+  --color-brass: #b8975a;
+  --color-brass-soft: #8c7344;
+  --color-ember: #b45f36;
+
+  --font-display: "Fraunces Variable", "Iowan Old Style", Georgia, serif;
+  --font-label: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-body: "Barlow", system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  background: var(--color-ink);
+  color: var(--color-cream);
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  min-height: 100svh;
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--color-brass); color: var(--color-ink); }
+
+/* Grão de película, sutil, fixo sobre toda a página */
+body::after {
+  content: "";
+  position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: 0.045;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+:focus-visible { outline: 2px solid var(--color-brass); outline-offset: 3px; }
+
+.label {
+  font-family: var(--font-label);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.container-x { width: 100%; max-width: 88rem; margin-inline: auto; padding-inline: clamp(1.25rem, 5vw, 4rem); }
+
+/* ---------- Botões ---------- */
+.btn {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.75rem;
+  min-height: 3rem; padding: 0 1.5rem;
+  font-family: var(--font-label); text-transform: uppercase; letter-spacing: 0.2em; font-size: 0.875rem; font-weight: 600;
+  border: 1px solid var(--color-cream);
+  transition: color 0.5s var(--ease-out-expo), transform 0.3s var(--ease-out-expo), border-color 0.5s;
+}
+.btn::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--color-brass); transform: scaleX(0); transform-origin: left;
+  transition: transform 0.6s var(--ease-out-expo);
+}
+.btn:hover::before, .btn:focus-visible::before { transform: scaleX(1); }
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: var(--color-cream); color: var(--color-ink); }
+.btn-primary:hover { border-color: var(--color-brass); }
+.btn-ghost { color: var(--color-cream); }
+.btn-ghost:hover { color: var(--color-ink); border-color: var(--color-brass); }
+.btn svg { transition: transform 0.5s var(--ease-out-expo); }
+.btn:hover svg { transform: translateX(4px); }
+.btn[disabled] { opacity: 0.45; pointer-events: none; }
+
+/* Link com sublinhado que desenha */
+.link-u { position: relative; display: inline-block; }
+.link-u::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -0.2em; height: 1px; background: currentColor;
+  transform: scaleX(0); transform-origin: right; transition: transform 0.55s var(--ease-out-expo);
+}
+.link-u:hover::after, .link-u:focus-visible::after, .link-u[aria-current="true"]::after { transform: scaleX(1); transform-origin: left; }
+
+/* ---------- Estado inicial das animações (somente com JS) ---------- */
+.js [data-reveal], .js [data-split], .js [data-stagger] > *, .js [data-hero] { opacity: 0; }
+.reveal-failsafe [data-reveal], .reveal-failsafe [data-split], .reveal-failsafe [data-stagger] > *, .reveal-failsafe [data-hero] { opacity: 1 !important; }
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal], .js [data-split], .js [data-stagger] > *, .js [data-hero] { opacity: 1 !important; }
+  html { scroll-behavior: auto; }
+}
+.split-line-mask { padding-bottom: 0.14em; margin-bottom: -0.14em; }
+.hero-mask { overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.14em; }
+
+/* Indicador de rolagem */
+@keyframes scroll-dot {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(300%); }
+}
+.scroll-cue::after { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 33%; background: var(--color-brass); animation: scroll-dot 2.2s var(--ease-out-expo) infinite; }
+@media (prefers-reduced-motion: reduce) { .scroll-cue::after { animation: none; } }
+
+/* Linha tracejada de preços */
+.leader { flex: 1; min-width: 1.5rem; border-bottom: 1px dotted color-mix(in srgb, var(--color-bone) 45%, transparent); transform: translateY(-0.35em); }
+
+dialog::backdrop { background: rgb(5 4 3 / 0.92); }
